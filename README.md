@@ -20,6 +20,7 @@ The goal is to process raw data into **staging views**, ready for analytics and 
 ---
 
 ## Current Project Structure
+```bash
 models/
 ├── staging/ # Cleaned, standardized views
 ├── marts/ # Fact/dim tables (planned)
