@@ -27,7 +27,7 @@ models/
 seeds/ # Static data like holidays (optional)
 snapshots/ # Historical data tracking
 dbt_project.yml # Configuration
-```bash
+```
 ---
 
 
