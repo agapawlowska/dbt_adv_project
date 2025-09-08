@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: advproject
+    schema: dev_raw
+    tables:
+      - name: ads
+        description: |
+          Table is the most critical and granular file in the dataset, serving as the central log of all user interactions.
+          Raw ads data imported from Kaggle dataset: 
+          https://www.kaggle.com/datasets/alperenmyung/social-media-advertisement-performance?select=ads.csv
+
+      - name: ad_events
+        description: |
+          Table details the individual ad creatives that were part of the campaigns.
+          Raw ad events data imported from Kaggle dataset: 
+          https://www.kaggle.com/datasets/alperenmyung/social-media-advertisement-performance?select=ad_events.csv
+
+      - name: campaigns
+        description: |
+          Table serves as the strategic backbone of the dataset, providing high-level information for each marketing campaigns.
+          Raw campaigns data imported from Kaggle dataset: 
+          https://www.kaggle.com/datasets/alperenmyung/social-media-advertisement-performance?select=campaigns.csv
+
+      - name: users
+        description: |
+          Table contains the individual profiles for every user in the synthetic dataset.
+          Raw users data imported from Kaggle dataset: 
+          https://www.kaggle.com/datasets/alperenmyung/social-media-advertisement-performance?select=users.csv
