@@ -24,7 +24,7 @@ The goal is to process raw data into **staging views**, ready for analytics and 
 models/
 ├── staging/ # Cleaned, standardized views
 ├── marts/ # Fact/dim tables (planned)
-seeds/ # Static data like holidays (optional)
+seeds/ # Source of raw data
 snapshots/ # Historical data tracking
 dbt_project.yml # Configuration
 ```
