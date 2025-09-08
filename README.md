@@ -47,7 +47,7 @@ dbt seed --full-refresh
 # Run all models
 dbt run
 
-# Run tests
+# Run tests (in progress)
 dbt test
 
 # Generate docs
