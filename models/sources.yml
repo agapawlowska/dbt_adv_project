@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: advproject
-    schema: dev_raw
+    schema: DEV_RAW
     tables:
       - name: ads
         description: |
@@ -27,3 +27,128 @@ sources:
           Table contains the individual profiles for every user in the synthetic dataset.
           Raw users data imported from Kaggle dataset: 
           https://www.kaggle.com/datasets/alperenmyung/social-media-advertisement-performance?select=users.csv
+
+models:
+  - name: stg_ads
+    description: >
+      Staging view for ads data. Standardizes naming and prepares raw ads
+      for transformation into the dimension model.
+    columns:
+      - name: ad_id
+        description: Unique identifier for the ad.
+      - name: campaign_id
+        description: Foreign key reference to campaigns.
+      - name: ad_platform
+        description: Platform where the ad was shown.
+      - name: ad_type
+        description: Type of advertisement (e.g., stories, video).
+      - name: campaign_target_group_age
+        description: Age group targeted by the ad.
+      - name: target_interests
+        description: Comma-separated list of interests for targeting.
+  - name: stg_campaigns
+    description: >
+      Staging view for campaigns data. Standardizes naming and prepares raw campaigns
+      for transformation into the dimension model.
+    columns:
+      - name: campaign_id
+        description: Unique identifier for the campaign.
+      - name: campaign_name
+        description: Unique name of the campaign.
+      - name: campaign_start_date
+        description: Start date of the campaign.
+      - name: campaign_end_date
+        description: End date of the campaign.
+      - name: campaign_duration_days
+        description: Duration of the campaign in days.
+      - name: campaign_total_budget
+        description: Total budget for the campaign.
+  - name: stg_users
+    description: >
+      Staging view for users data. Standardizes column names
+      from raw input, preparing the dataset for building the user dimension.
+    columns:
+      - name: user_id
+        description: Unique identifier for each user in the dataset.
+      - name: user_gender
+        description: Gender of the user (e.g., Male, Female, Other).
+      - name: user_age
+        description: Numeric age of the user at the time of data collection.
+      - name: user_age_group
+        description: Age group bucket assigned to the user (e.g., 18-24, 25-34).
+      - name: user_country
+        description: Country of the user.
+      - name: user_location
+        description: City or region of the user.
+      - name: user_interests
+        description: Comma-separated list of user interests used for campaign targeting.
+  - name: stg_events
+    description: >
+      Staging view for ad events data. Cleans and standardizes raw ad event logs,
+      adding derived fields such as weekend flags. Prepares the dataset for building
+      the ad event fact table.
+    columns:
+      - name: event_id
+        description: Unique identifier for each ad event.
+      - name: ad_id
+        description: Foreign key reference to the related ad.
+      - name: user_id
+        description: Foreign key reference to the user who generated the event.
+      - name: event_timestamp
+        description: Exact timestamp when the event occurred.
+      - name: event_day_of_week
+        description: Day of the week (e.g., Monday, Tuesday) extracted from the timestamp.
+      - name: event_time_of_day
+        description: Time-of-day classification (e.g., morning, afternoon, evening).
+      - name: weekend_flag
+        description: Indicator whether the event happened on a weekend (Y/N).
+      - name: event_type
+        description: Type of ad event (e.g., impression, click, conversion).
+
+  - name: dim_ads
+    description: >
+      Dimension table containing descriptive attributes of advertisements.
+      Each record corresponds to a single ad and can be joined with campaigns
+      and ad events.
+    columns:
+      - name: ad_id
+        description: Unique identifier for the advertisement (primary key).
+      - name: campaign_id
+        description: Foreign key linking to campaign dimension.
+      - name: ad_platform
+        description: Platform where the ad was shown (e.g., Facebook, Instagram).
+      - name: ad_type
+        description: Format of the ad (e.g., video, image, carousel).
+      - name: target_gender
+        description: Targeted gender for the ad.
+      - name: campaign_target_group_age
+        description: Targeted age group.
+      - name: target_interests
+        description: Interests defined for the ad targeting.
+  - name: dim_campaigns
+    description: >
+      Dimension table containing descriptive and derived attributes for marketing campaigns.
+      Includes campaign start/end dates, duration and budget categories as well as flags for active campaigns.
+    columns:
+      - name: campaign_id
+        description: Unique identifier for each campaign (primary key).
+      - name: campaign_name
+        description: Name of the marketing campaign.
+      - name: campaign_start_date
+        description: Start date of the campaign.
+      - name: start_month
+        description: Month extracted from campaign_start_date, useful for seasonal analysis.
+      - name: start_quarter
+        description: Quarter extracted from campaign_start_date, useful for quarterly reporting.
+      - name: campaign_end_date
+        description: End date of the campaign.
+      - name: campaign_duration_days
+        description: Duration of the campaign in days.
+      - name: duration_days_group
+        description: "Bucketed campaign duration: short, medium, or long."
+      - name: is_active
+        description: Flag indicating if the campaign is currently active (Y/N).
+      - name: campaign_total_budget
+        description: Total budget allocated for the campaign.
+      - name: budget_group
+        description: Bucketed campaign budget (e.g., <20k, 20k-40k, etc.).
