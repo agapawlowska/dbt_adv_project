@@ -10,7 +10,7 @@ The goal is to process raw data into **staging views**, ready for analytics and 
 ---
 
 ## Current Progress
-- **Raw sources** loaded into Snowflake and defined in `src.yml`  
+- **Raw sources** loaded into Snowflake and defined in `sources.yml`  
 - **Staging layer**:
   - Renamed columns for consistency
   - Added technical flags (e.g., `weekend_flag`)
