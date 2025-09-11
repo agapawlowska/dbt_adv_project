@@ -8,6 +8,6 @@ SELECT
     ad_platform,
     ad_type,
     target_gender,
-    target_age_group as campaign_target_group_age,
+    target_age_group,
     target_interests
 FROM stg_ads
