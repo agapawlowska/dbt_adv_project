@@ -152,3 +152,46 @@ models:
         description: Total budget allocated for the campaign.
       - name: budget_group
         description: Bucketed campaign budget (e.g., <20k, 20k-40k, etc.).
+  - name: dim_users
+    description: "Processed users table for analysis and reporting"
+    columns:
+      - name: user_id
+        description: Unique identifier for each user in the dataset.
+      - name: user_gender
+        description: Gender of the user (e.g., Male, Female, Other).
+      - name: user_age
+        description: Numeric age of the user at the time of data collection.
+      - name: user_age_group
+        description: Age group bucket assigned to the user (e.g., 18-24, 25-34).
+      - name: user_country
+        description: Country of the user.
+      - name: user_location
+        description: City or region of the user.
+      - name: user_interests
+        description: Comma-separated list of user interests used for campaign targeting.
+
+
+snapshots:
+  - name: snapshot_users
+    description: "Snapshot storing historical changes of user data"
+    columns:
+      - name: user_id
+        description: Unique identifier for each user in the dataset.
+      - name: user_gender
+        description: Gender of the user (e.g., Male, Female, Other).
+      - name: user_age
+        description: Numeric age of the user at the time of data collection.
+      - name: user_age_group
+        description: Age group bucket assigned to the user (e.g., 18-24, 25-34).
+      - name: user_country
+        description: Country of the user.
+      - name: user_location
+        description: City or region of the user.
+      - name: user_interests
+        description: Comma-separated list of user interests used for campaign targeting.
+      - name: updated_at
+        description: "Timestamp of the last update of the record"
+      - name: dbt_valid_from
+        description: "Start timestamp of the record validity in the snapshot"
+      - name: dbt_valid_to
+        description: "End timestamp of the record validity in the snapshot"

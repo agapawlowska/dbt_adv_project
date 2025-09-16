@@ -1,6 +1,7 @@
 {{ config(
     materialized='incremental',
-    unique_key='campaign_id'
+    unique_key='campaign_id',
+    incremental_strategy='merge'
 )}}
 
 WITH dim_campaigns AS (
@@ -29,7 +30,8 @@ SELECT
         WHEN campaign_total_budget < 80000 THEN '60-80k'
         WHEN campaign_total_budget < 100000 THEN '80-100k'
         ELSE '100k+'
-    END AS budget_group
+    END AS budget_group,
+    CURRENT_TIMESTAMP() AS updated_at
 FROM dim_campaigns D
 
 

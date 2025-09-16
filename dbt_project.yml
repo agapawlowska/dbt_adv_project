@@ -30,3 +30,7 @@ models:
 seeds:
   advproject:
     +schema: raw
+
+
+snapshots:
+  +schema: snapshots
